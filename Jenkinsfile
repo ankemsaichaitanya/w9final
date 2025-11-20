@@ -6,9 +6,10 @@ pipeline {
             steps {
                 script {
                     // Build and push Docker image
+                    bat 'docker login -u ankemchaitu -p ankem@2411'
                     bat 'docker build -t w9-dd-app:latest .'
-                    bat 'docker tag w9-dd-app:latest wilsonbolledula/w9-dh-app:latest'
-                    bat 'docker push wilsonbolledula/w9-dh-app:latest'
+                    bat 'docker tag w9-dd-app:latest ankemchaitu/w9-dh-app:latest'
+                    bat 'docker push ankemchaitu/w9-dh-app:latest'
                 }
             }
         }
